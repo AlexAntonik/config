@@ -115,28 +115,17 @@ sidebar = "compact"
 
 [desktop_widgets]
 schema_version = 1
-widget_order = [ "desktop-widget-0000000000000002", "desktop-widget-0000000000000001", "desktop-widget-0000000000000003" ]
+widget_order = [
+    "desktop-widget-0000000000000002",
+    "desktop-widget-0000000000000003",
+    "desktop-widget-0000000000000004",
+    "desktop-widget-0000000000000005"
+]
 
     [desktop_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
-
-    [desktop_widgets.widget.desktop-widget-0000000000000001]
-    box_height = 144.0
-    box_width = 256.0
-    cx = 720.0
-    cy = 661.0
-    output = "eDP-1"
-    placement_height = 810.0
-    placement_width = 1440.0
-    rotation = 0.0
-    type = "clock"
-
-        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
-        background = false
-        color = "primary"
-        format = "{:%H:%M}"
 
     [desktop_widgets.widget.desktop-widget-0000000000000002]
     box_height = 192.0
@@ -173,6 +162,40 @@ widget_order = [ "desktop-widget-0000000000000002", "desktop-widget-000000000000
         background = false
         color = "primary"
         format = "{: %d %b, %A}"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000004]
+    box_height = 192.0
+    box_width = 304.0
+    cx = 1232.0
+    cy = 741.0
+    output = "eDP-1"
+    placement_height = 810.0
+    placement_width = 1440.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
+        background = false
+        color = "primary"
+        format = "ALM {:%H:%M}"
+        timezone = "Asia/Almaty"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000005]
+    box_height = 128.0
+    box_width = 272.0
+    cx = 720.0
+    cy = 661.0
+    output = "eDP-1"
+    placement_height = 810.0
+    placement_width = 1440.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000005.settings]
+        background = false
+        color = "primary"
+        format = "{:%H:%M}"
+        timezone = ""
 
 [dock]
 active_monitor_only = true
