@@ -48,6 +48,7 @@
     # Tools & utilities
     ./../../modules/utilities.nix
     ./../../modules/nix-index.nix
+    ./../../modules/wireshark.nix
     ./../../modules/btop.nix
     ./../../modules/yt-download.nix
     ./../../modules/starship.nix
@@ -103,13 +104,14 @@
 
     # Media Creation & Editing
     krita # Photoshop
+    photocraft
     # audacity # Audio editor
     vlc
 
     # Gaming
     # starsector
     # vintagestory
-    # prismlauncher # Minecraft launcher
+    prismlauncher # Minecraft launcher
     # lutris # Game launchers gog epic games etc
     # hydralauncher #Games from different sources
   ];
