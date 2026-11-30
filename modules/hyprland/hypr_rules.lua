@@ -126,6 +126,7 @@ local specials = {
   { name = "discord",   cmd = "discord" },
   { name = "telegram",  cmd = "Telegram"},
   { name = "thunar",    cmd = "thunar" },
+  { name = "steam",    cmd = "steam" },
   { name = "yazi",      cmd = "ghostty -e yazi +new-window" },
 }
 
