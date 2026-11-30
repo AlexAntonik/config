@@ -33,21 +33,25 @@
       folders = {
         "Notes" = {
           path = "/home/${host.username}/notes";
+          type = "sendonly";
           devices = [ "dell" ];
           ignorePermissions = true;
         };
         "Documents" = {
           path = "/home/${host.username}/Documents";
+          type = "sendonly";
           devices = [ "dell" ];
           ignorePermissions = true;
         };
         "Videos" = {
           path = "/home/${host.username}/Videos";
+          type = "sendonly";
           devices = [ "dell" ];
           ignorePermissions = true;
         };
         "Pictures" = {
           path = "/home/${host.username}/Pictures";
+          type = "sendonly";
           devices = [ "dell" ];
           ignorePermissions = true;
         };

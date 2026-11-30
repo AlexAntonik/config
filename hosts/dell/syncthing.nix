@@ -33,21 +33,53 @@
       folders = {
         "Notes" = {
           path = "/home/${host.username}/bkp/asus/notes";
+          type = "receiveonly";
+          versioning = {
+            type = "staggered";
+            params = {
+              cleanInterval = "3600";
+              maxAge = "2764800";
+            };
+          };
           devices = [ "asus" ];
           ignorePermissions = true;
         };
         "Documents" = {
           path = "/home/${host.username}/bkp/asus/Documents";
+          type = "receiveonly";
+          versioning = {
+            type = "staggered";
+            params = {
+              cleanInterval = "3600";
+              maxAge = "2764800";
+            };
+          };
           devices = [ "asus" ];
           ignorePermissions = true;
         };
         "Videos" = {
           path = "/home/${host.username}/bkp/asus/Videos";
+          type = "receiveonly";
+          versioning = {
+            type = "staggered";
+            params = {
+              cleanInterval = "3600";
+              maxAge = "2764800";
+            };
+          };
           devices = [ "asus" ];
           ignorePermissions = true;
         };
         "Pictures" = {
           path = "/home/${host.username}/bkp/asus/Pictures";
+          type = "receiveonly";
+          versioning = {
+            type = "staggered";
+            params = {
+              cleanInterval = "3600";
+              maxAge = "2764800";
+            };
+          };
           devices = [ "asus" ];
           ignorePermissions = true;
         };
