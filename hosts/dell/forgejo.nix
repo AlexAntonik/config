@@ -41,6 +41,11 @@
     };
   };
 
+  services.forgejo.dump = {
+    enable = true;
+    age = "4w";
+  };
+
   security.acme = {
     acceptTerms = true;
     defaults = {
@@ -55,6 +60,7 @@
 
   services.nginx = {
     enable = true;
+    recommendedProxySettings = true;
     virtualHosts."git.happygin.net" = {
       onlySSL = true;
       useACMEHost = "git.happygin.net";
