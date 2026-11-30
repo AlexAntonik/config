@@ -1,4 +1,3 @@
-
 { host, ... }:
 {
   users.users.root.hashedPassword = "!";
@@ -7,5 +6,8 @@
     isNormalUser = true;
     description = host.gitUsername;
   };
-  nix.settings.allowed-users = [ host.username ];
+  nix.settings.allowed-users = [
+    "root"
+    host.username
+  ];
 }
