@@ -23,7 +23,6 @@
     alsa.support32Bit = true;
     pulse.enable = true;
     audio.enable = true;
-    jack.enable = true;
     wireplumber.enable = true;
 
     # Fix for games(dota) audio problems
