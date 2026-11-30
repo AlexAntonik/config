@@ -1,7 +1,7 @@
-{ pkgs, ... }: {
+{ pkgs, host, ... }: {
   programs.wireshark = {
     enable = true;
     package = pkgs.wireshark;
   };
-  users.users.alex.extraGroups = [ "wireshark" ];
+  users.users.${host.username}.extraGroups = [ "wireshark" ];
 }
