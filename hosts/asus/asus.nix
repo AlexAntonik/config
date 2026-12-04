@@ -61,6 +61,8 @@
     # Development
     ./../../modules/git.nix
     ./../../modules/dev-tools.nix
+    ./../../modules/devops.nix
+    ./../../modules/opencode/opencode.nix
     ./../../modules/direnv.nix
     ./../../modules/lazygit.nix
     ./../../modules/vscode/vscode.nix

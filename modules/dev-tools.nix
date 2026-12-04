@@ -16,7 +16,6 @@
     # ninja # Build system
     # gradle # Build system
     # nodejs # JavaScript runtime
-    opencode
     supabase-cli
     postgresql
   ];
