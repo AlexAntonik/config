@@ -115,12 +115,7 @@ sidebar = "compact"
 
 [desktop_widgets]
 schema_version = 1
-widget_order = [
-    "desktop-widget-0000000000000002",
-    "desktop-widget-0000000000000003",
-    "desktop-widget-0000000000000004",
-    "desktop-widget-0000000000000005"
-]
+widget_order = [ "desktop-widget-0000000000000002", "desktop-widget-0000000000000003", "desktop-widget-0000000000000005" ]
 
     [desktop_widgets.grid]
     cell_size = 16
@@ -162,23 +157,6 @@ widget_order = [
         background = false
         color = "primary"
         format = "{: %d %b, %A}"
-
-    [desktop_widgets.widget.desktop-widget-0000000000000004]
-    box_height = 192.0
-    box_width = 304.0
-    cx = 1232.0
-    cy = 741.0
-    output = "eDP-1"
-    placement_height = 810.0
-    placement_width = 1440.0
-    rotation = 0.0
-    type = "clock"
-
-        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
-        background = false
-        color = "primary"
-        format = "ALM {:%H:%M}"
-        timezone = "Asia/Almaty"
 
     [desktop_widgets.widget.desktop-widget-0000000000000005]
     box_height = 128.0
