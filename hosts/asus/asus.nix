@@ -74,7 +74,6 @@
     ./../../modules/firefox.nix
     ./../../modules/obs.nix
     ./../../modules/office.nix
-    ./../../modules/learnharness.nix
 
     # Config & misc
     ./../../modules/nix.nix
