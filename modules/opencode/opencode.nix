@@ -3,7 +3,7 @@
   environment.systemPackages = with pkgs; [
     opencode # AI coding agent (TUI)
 
-    # MCP servers (declared in ./opencode/opencode.jsonc)
+    # MCP servers
     mcp-nixos # NixOS packages & options search
     mcp-k8s-go # Kubernetes cluster management
     gopls # Go language server, `gopls mcp` = MCP mode
@@ -14,6 +14,10 @@
     home.file = {
       ".config/opencode/opencode.jsonc" = {
         source = mkOutOfStoreSymlink ./opencode.jsonc;
+        force = true;
+      };
+      ".config/opencode/AGENTS.md" = {
+        source = mkOutOfStoreSymlink ./AGENTS.md;
         force = true;
       };
       ".config/opencode/skills" = {
