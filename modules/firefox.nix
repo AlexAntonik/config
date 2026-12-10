@@ -13,6 +13,10 @@ let
       id = "ATBC@EasonWong";
       slug = "adaptive-tab-bar-colour";
     }
+    {
+      id = "{255bea6e-4bfa-491b-a108-ef295daf3c50}";
+      slug = "yt-detoxifier";
+    }
   ];
 in
 {
