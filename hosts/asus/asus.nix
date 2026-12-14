@@ -120,7 +120,7 @@ in
     # vesktop #discord alternative web thingne
 
     # Media Creation & Editing
-    krita # Photoshop
+    # krita # Photoshop
     photocraft
     # audacity # Audio editor
     vlc
@@ -128,7 +128,7 @@ in
     # Gaming
     # starsector
     # vintagestory
-    prismlauncher # Minecraft launcher
+    # prismlauncher # Minecraft launcher
     # lutris # Game launchers gog epic games etc
     # hydralauncher #Games from different sources
   ];
