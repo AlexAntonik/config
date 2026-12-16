@@ -10,18 +10,6 @@
       "nixos": {
         "type": "local",
         "command": ["mcp-nixos"]
-      },
-      "kubernetes": {
-        "type": "local",
-        "command": ["mcp-k8s-go"]
-      },
-      "docker": {
-        "type": "local",
-        "command": ["uvx", "mcp-server-docker"]
-      },
-      "go": {
-        "type": "local",
-        "command": ["gopls", "mcp"]
       }
     }
   }

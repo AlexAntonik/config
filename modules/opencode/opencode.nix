@@ -5,9 +5,6 @@
 
     # MCP servers
     mcp-nixos # NixOS packages & options search
-    mcp-k8s-go # Kubernetes cluster management
-    gopls # Go language server, `gopls mcp` = MCP mode
-    uv # runs the Docker MCP server (uvx mcp-server-docker)
   ];
 
   hm.${host.username} = {
