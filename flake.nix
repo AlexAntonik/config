@@ -8,7 +8,8 @@
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    agenix.url = "github:ryantm/agenix";
+    # github.com/ryantm/agenix/pull/468 retarget to main once merged)
+    agenix.url = "github:ryantm/agenix/feature/post-quantum-age";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
 
     nvf.url = "github:notashelf/nvf";
