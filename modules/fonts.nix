@@ -7,6 +7,7 @@
       nerd-fonts.jetbrains-mono
       montserrat
       dejavu_fonts
+      noto-fonts
       noto-fonts-color-emoji
       noto-fonts-cjk-sans
       font-awesome
@@ -16,7 +17,7 @@
       defaultFonts = {
         serif = [ "Noto Serif" ];
         sansSerif = [ "Montserrat" ];
-        monospace = [ "JetBrains Mono" ];
+        monospace = [ "JetBrainsMono Nerd Font" ];
         emoji = [ "Noto Color Emoji" ];
       };
     };
