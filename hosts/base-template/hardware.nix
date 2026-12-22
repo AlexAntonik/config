@@ -1,8 +1,10 @@
 {
+  lib,
   inputs,
   ...
 }:
 {
+
   imports = [
     # ===========================
     # HARDWARE CONFIGURATION

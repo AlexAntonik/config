@@ -20,6 +20,8 @@
   };
 
   homeManager.enable = true;
+  # Template default; generated hardware-gen.nix sets this on real hosts.
+  nixpkgs.hostPlatform = "x86_64-linux";
   imports = [
     # Host specific config
     ./hardware.nix

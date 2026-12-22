@@ -18,7 +18,7 @@ jobs:
             echo "hosts=[]" >> $GITHUB_OUTPUT
             exit 0
           fi
-          HOSTS=$(shopt -s nullglob; for d in hosts/*/; do [ -f "$d/.template" ] || basename "$d"; done | sort | jq -R -s -c 'split("\n") | map(select(length > 0))')
+          HOSTS=$(shopt -s nullglob; for d in hosts/*/; do basename "$d"; done | sort | jq -R -s -c 'split("\n") | map(select(length > 0))')
           echo "hosts=$HOSTS" >> $GITHUB_OUTPUT
           echo "Found hosts: $HOSTS"
 

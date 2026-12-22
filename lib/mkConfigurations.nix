@@ -3,10 +3,7 @@ let
   inherit (inputs.nixpkgs) lib;
   hostsDir = ../hosts;
   hostNames = builtins.attrNames (
-    lib.filterAttrs (
-      name: type:
-      type == "directory" && !builtins.pathExists (hostsDir + "/${name}/.template")
-    ) (builtins.readDir hostsDir)
+    lib.filterAttrs (name: type: type == "directory") (builtins.readDir hostsDir)
   );
 in
 lib.genAttrs hostNames (
