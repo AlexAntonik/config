@@ -83,6 +83,19 @@
           devices = [ "asus" ];
           ignorePermissions = true;
         };
+        "Backups" = {
+          path = "/home/${host.username}/bkp/swprod/backup";
+          type = "receiveonly";
+          versioning = {
+            type = "staggered";
+            params = {
+              cleanInterval = "3600";
+              maxAge = "2764800";
+            };
+          };
+          devices = [ "swprod" ];
+          ignorePermissions = true;
+        };
       };
     };
   };

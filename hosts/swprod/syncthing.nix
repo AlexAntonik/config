@@ -31,7 +31,7 @@
       folders = {
         "Backups" = {
           path = "/home/${host.username}/projects/srv/backup";
-          devices = [ "asus" ];
+          devices = [ "asus" "dell" ];
           type = "sendonly";
           ignorePermissions = true;
         };
