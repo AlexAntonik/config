@@ -1,6 +1,6 @@
 ### Hosts
 <!-- HOSTS_START -->
-![asus](https://badgen.net/badge/asus/passing/green) ![dell](https://badgen.net/badge/dell/passing/green) ![swprod](https://badgen.net/badge/swprod/passing/green)
+![asus](https://badgen.net/badge/asus/failing/red) ![base-template](https://badgen.net/badge/base-template/failing/red) ![dell](https://badgen.net/badge/dell/passing/green) ![swprod](https://badgen.net/badge/swprod/passing/green) 
 <!-- HOSTS_END -->
 
 ### Requirements
