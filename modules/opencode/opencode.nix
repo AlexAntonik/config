@@ -19,6 +19,7 @@
       };
       ".config/opencode/skills" = {
         source = mkOutOfStoreSymlink ./skills;
+        force = true;
       };
     };
   };
