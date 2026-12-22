@@ -4,9 +4,9 @@
   ];
 
   xdg.mime.defaultApplications = {
-    "text/plain" = "nvim.desktop";
-    "application/json" = "nvim.desktop";
-    "application/yaml" = "nvim.desktop";
+    "text/plain" = "org.neovim.nvim.desktop";
+    "application/json" = "org.neovim.nvim.desktop";
+    "application/yaml" = "org.neovim.nvim.desktop";
   };
   programs.nvf = {
     settings.vim = {
