@@ -39,8 +39,8 @@
     device = "/dev/disk/by-uuid/C335-68A0";
     fsType = "vfat";
     options = [
-      "fmask=0022"
-      "dmask=0022"
+      "fmask=0077"
+      "dmask=0077"
     ];
   };
 
