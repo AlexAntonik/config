@@ -14,7 +14,7 @@ end
 
 local numberKeys = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "F1", "F2", "F3", "F4", "F5" }
 for i, key in ipairs(numberKeys) do
-  local ws = i%10 + 5*(i//10)
+  local ws = i <= 10 and i or i - 5
   hl.bind("SUPER + " .. key, focusWorkspace(ws))
   hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = ws }))
 end
