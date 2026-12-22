@@ -50,7 +50,9 @@ jobs:
           if FLAKE_PATH=$(nix eval --raw ".#nixosConfigurations.${{ matrix.host }}.config.host.flakePath") \
             && [ -n "$FLAKE_PATH" ] \
             && sudo mkdir -p "$(dirname "$FLAKE_PATH")" \
+            && sudo chmod a+rx "$HOME" "$(dirname "$FLAKE_PATH")" \
             && sudo ln -sfn "$GITHUB_WORKSPACE" "$FLAKE_PATH" \
+            && sudo chmod -R a+rX "$GITHUB_WORKSPACE" \
             && nix build ".#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel" \
               --no-link --no-allow-dirty 2>&1; then
             echo "passing" > status-${{ matrix.host }}.txt
