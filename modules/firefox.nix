@@ -160,7 +160,6 @@ in
 
     preferences = {
       #### TWEAKS ####
-      "app.normandy.first_run" = false;
       "browser.ctrlTab.recentlyUsedOrder" = true;
       "devtools.accessibility.enabled" = false;
       "browser.link.open_newwindow" = 3;
@@ -170,7 +169,6 @@ in
       "browser.tabs.loadInBackground" = false;
       "browser.tabs.allowTabDetach" = false;
       "widget.gtk.native-emoji-dialog" = false;
-      "general.useragent.locale" = "en-US";
       # Alt-menu disable
       "ui.key.menuAccessKeyFocuses" = false;
       "general.autoScroll" = true;
@@ -179,8 +177,6 @@ in
       #### UI ####
       # for css tweaks
       "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-      # disable overscroll at the top of opened website or bottom
-      "apz.overscroll.enabled" = false;
 
       # disable all the annoying quick actions
       "browser.urlbar.quickactions.enabled" = false;
@@ -322,12 +318,6 @@ in
       "browser.places.speculativeConnect.enabled" = false;
       "privacy.globalprivacycontrol.enabled" = true;
       "privacy.fingerprintingProtection" = true;
-      "privacy.bounceTrackingProtection.enabled" = true;
-
-      # State partitoning
-      "privacy.partition.network_state" = true;
-      "privacy.partition.serviceWorkers" = true;
-      "privacy.partition.bloburl" = true;
 
       "browser.contentblocking.category" = "standard";
       "extensions.pocket.enabled" = false;
@@ -352,8 +342,6 @@ in
       # Security: Disable TLS1.3 0-RTT as key encryption may not be forward secret
       # https://github.com/tlswg/tls13-spec/issues/1001
       "security.tls.enable_0rtt_data" = false;
-      # Security: Enable CRLite to ensure that revoked certificates are detected
-      "security.pki.crlite_mode" = 2;
       # Security: Display more information on Insecure Connection warning pages
       # Test: https://badssl.com
       "browser.xul.error_pages.expert_bad_cert" = true;
