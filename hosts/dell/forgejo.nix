@@ -43,8 +43,12 @@
 
   services.forgejo.dump = {
     enable = true;
+    backupDir = "/mnt/storage/forgejo-dump";
+    interval = "weekly";
     age = "4w";
   };
+
+  systemd.services.forgejo-dump.unitConfig.RequiresMountsFor = [ "/mnt/storage" ];
 
   security.acme = {
     acceptTerms = true;
@@ -132,11 +136,14 @@
       ];
 
       server.connections.dell = {
-        url = "http://127.0.0.1:3000/";
+        url = "https://git.happygin.net/";
         uuid = "3094b785-db1e-499c-948b-8da162b95879";
       };
     };
 
     secrets.server.connections.dell.token_url = config.age.secrets.forgejo-runner-dell-token.path;
   };
+
+  # Job containers reach Forgejo through its tailnet address via the bridge network.
+  networking.firewall.interfaces."br-+".allowedTCPPorts = [ 443 ];
 }
