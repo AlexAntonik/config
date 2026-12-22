@@ -26,96 +26,119 @@ in
       description = "libinput device identifier as shown by hyprctl devices";
     };
   };
-  #TODO rewrite with for shellcheck
-  # pkgs.writeShellApplication {
-  #   name = "cow";
-  #   runtimeInputs = [ pkgs.cowsay ];
-  #   text = ''
-  #     cowsay "hello, $USER"
-  #   '';
-  # }
 
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [
-      (pkgs.writeShellScriptBin "kbd_backlight_off" ''
-        KBD=${lib.escapeShellArg cfg.keyboardLightID}
+      (pkgs.writeShellApplication {
+        name = "kbd_backlight_off";
+        runtimeInputs = [
+          pkgs.brightnessctl
+          pkgs.coreutils
+        ];
+        text = ''
+          KBD=${lib.escapeShellArg cfg.keyboardLightID}
 
-        if [ -z "$XDG_RUNTIME_DIR" ]; then
-          export XDG_RUNTIME_DIR=/run/user/$(id -u)
-        fi
+          runtime_dir="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+          export XDG_RUNTIME_DIR="$runtime_dir"
 
-        export LEVEL_FILE="$XDG_RUNTIME_DIR/kbd-backlight.level"
+          level_file="$XDG_RUNTIME_DIR/kbd-backlight.level"
 
-        current=$(brightnessctl -d "$KBD" g)
+          current=$(brightnessctl -d "$KBD" g)
 
-        if [ "$current" -gt 0 ]; then
-          printf "%s" "$current" >"$LEVEL_FILE"
-          brightnessctl -d "$KBD" s 0
-        fi
-      '')
-
-      (pkgs.writeShellScriptBin "kbd_backlight_on" ''
-        KBD=${lib.escapeShellArg cfg.keyboardLightID}
-
-        if [ -z "$XDG_RUNTIME_DIR" ]; then
-          export XDG_RUNTIME_DIR=/run/user/$(id -u)
-        fi
-
-        export LEVEL_FILE="$XDG_RUNTIME_DIR/kbd-backlight.level"
-
-        current=$(brightnessctl -d "$KBD" g)
-
-        if [ "$current" -eq 0 ]; then
-          if [ -f "$LEVEL_FILE" ]; then
-            saved=$(cat "$LEVEL_FILE")
-          else
-            saved=3
+          if [ "$current" -gt 0 ]; then
+            printf "%s" "$current" >"$level_file"
+            brightnessctl -d "$KBD" s 0
           fi
-          brightnessctl -d "$KBD" s "$saved"
-        fi
-      '')
+        '';
+      })
 
-      (pkgs.writeShellScriptBin "screen_off" ''
-        brightnessctl -d ${lib.escapeShellArg cfg.screenOffLightID} s 100
-        noctalia msg dpms-off
-      '')
+      (pkgs.writeShellApplication {
+        name = "kbd_backlight_on";
+        runtimeInputs = [
+          pkgs.brightnessctl
+          pkgs.coreutils
+        ];
+        text = ''
+          KBD=${lib.escapeShellArg cfg.keyboardLightID}
 
-      (pkgs.writeShellScriptBin "screen_on" ''
-        brightnessctl -d ${lib.escapeShellArg cfg.screenOffLightID} s 0
-        noctalia msg dpms-on
-      '')
+          runtime_dir="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+          export XDG_RUNTIME_DIR="$runtime_dir"
 
-      (pkgs.writeShellScriptBin "toggle_touchpad" ''
-        HYPRLAND_DEVICE=${lib.escapeShellArg (builtins.toJSON cfg.touchpadDeviceID)}
+          level_file="$XDG_RUNTIME_DIR/kbd-backlight.level"
 
-        if [ -z "$XDG_RUNTIME_DIR" ]; then
-          export XDG_RUNTIME_DIR=/run/user/$(id -u)
-        fi
+          current=$(brightnessctl -d "$KBD" g)
 
-        export STATUS_FILE="$XDG_RUNTIME_DIR/touchpad.status"
+          if [ "$current" -eq 0 ]; then
+            if [ -f "$level_file" ]; then
+              saved=$(cat "$level_file")
+            else
+              saved=3
+            fi
+            brightnessctl -d "$KBD" s "$saved"
+          fi
+        '';
+      })
 
-        enable_touchpad() {
-            printf "true" >"$STATUS_FILE"
+      (pkgs.writeShellApplication {
+        name = "screen_off";
+        runtimeInputs = [
+          pkgs.brightnessctl
+          pkgs.noctalia
+        ];
+        text = ''
+          brightnessctl -d ${lib.escapeShellArg cfg.screenOffLightID} s 100
+          noctalia msg dpms-off
+        '';
+      })
+
+      (pkgs.writeShellApplication {
+        name = "screen_on";
+        runtimeInputs = [
+          pkgs.brightnessctl
+          pkgs.noctalia
+        ];
+        text = ''
+          brightnessctl -d ${lib.escapeShellArg cfg.screenOffLightID} s 0
+          noctalia msg dpms-on
+        '';
+      })
+
+      (pkgs.writeShellApplication {
+        name = "toggle_touchpad";
+        runtimeInputs = [
+          pkgs.coreutils
+          pkgs.hyprland
+          pkgs.libnotify
+        ];
+        text = ''
+          HYPRLAND_DEVICE=${lib.escapeShellArg (builtins.toJSON cfg.touchpadDeviceID)}
+
+          runtime_dir="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+          export XDG_RUNTIME_DIR="$runtime_dir"
+
+          status_file="$XDG_RUNTIME_DIR/touchpad.status"
+
+          enable_touchpad() {
+            printf "true" >"$status_file"
             notify-send -i input-touchpad-on "Touchpad Enabled"
             hyprctl eval "hl.device({name = $HYPRLAND_DEVICE, enabled = true })"
-        }
+          }
 
-        disable_touchpad() {
-            printf "false" >"$STATUS_FILE"
+          disable_touchpad() {
+            printf "false" >"$status_file"
             notify-send -i input-touchpad-off "Touchpad Disabled"
             hyprctl eval "hl.device({name = $HYPRLAND_DEVICE, enabled = false })"
-        }
+          }
 
-        if ! [ -f "$STATUS_FILE" ]; then
-          enable_touchpad
-        else
-          if [ "$(cat "$STATUS_FILE")" = "true" ]; then
+          if [ ! -f "$status_file" ]; then
+            enable_touchpad
+          elif [ "$(cat "$status_file")" = "true" ]; then
             disable_touchpad
-          elif [ "$(cat "$STATUS_FILE")" = "false" ]; then
+          elif [ "$(cat "$status_file")" = "false" ]; then
             enable_touchpad
           fi
-        fi
-      '')
+        '';
+      })
     ];
   };
 }
