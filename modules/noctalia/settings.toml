@@ -22,7 +22,7 @@ order = [ "bottom", "workspaces", "apps" ]
 
     [bar.bottom]
     auto_hide = true
-    background_opacity = 0.69999999999999996
+    background_opacity = 0.7
     contact_shadow = true
     end = [ "keyboard_layout", "tray", "network", "bluetooth", "volume", "battery", "notifications" ]
     font_family = "Montserrat"
@@ -57,10 +57,10 @@ order = [ "bottom", "workspaces", "apps" ]
     background_opacity = 0.0
     capsule = true
     capsule_fill = "on_primary"
-    capsule_opacity = 0.59999998658895493
+    capsule_opacity = 0.5999999865889549
     capsule_padding = 12.0
     capsule_radius = 12
-    capsule_thickness = 0.83999998494982719
+    capsule_thickness = 0.8399999849498272
     center = [ "workspaces" ]
     contact_shadow = false
     enabled = true
@@ -248,7 +248,7 @@ widget_order = [
         background_opacity = 0.0
         background_radius = 0.0
         center_password_text = true
-        input_opacity = 0.70000000000000007
+        input_opacity = 0.7000000000000001
         input_radius = 10.0
         layout = "regular"
         show_caps_lock = true
@@ -321,7 +321,7 @@ scale = 1.1000000089406967
 offset_y = 56
 orientation = "horizontal"
 position = "bottom_center"
-scale = 1.4000000134110451
+scale = 1.400000013411045
 
     [osd.kinds]
     media = false
@@ -427,45 +427,42 @@ wallpaper_scheme = "faithful"
     builtin_ids = [ "gtk3", "gtk4", "qt" ]
     community_ids = [ "papirus-icons" ]
 
-[wallpaper]
-directory = "~/Pictures/Wallpapers"
+[wallpaper.default]
+path = "/home/alex/Pictures/Wallpapers/wallhaven_n65epw.jpg"
 
-    [wallpaper.default]
-    path = "/home/alex/Pictures/Wallpapers/wallhaven_n65epw.jpg"
+[wallpaper.last]
+path = "/home/alex/Pictures/Wallpapers/wallhaven_n65epw.jpg"
 
-    [wallpaper.last]
-    path = "/home/alex/Pictures/Wallpapers/wallhaven_n65epw.jpg"
+[wallpaper.monitors.eDP-1]
+path = "/home/alex/Pictures/Wallpapers/wallhaven_n65epw.jpg"
 
-    [wallpaper.monitors.eDP-1]
-    path = "/home/alex/Pictures/Wallpapers/wallhaven_n65epw.jpg"
+[[wallpaper.favorite]]
+palette_source = "wallpaper"
+path = "/home/alex/~/Pictures/Wallpapers/wallhaven-x8ye3z.jpg"
+theme_mode = "dark"
+wallpaper_scheme = "faithful"
 
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/alex/~/Pictures/Wallpapers/wallhaven-x8ye3z.jpg"
-    theme_mode = "dark"
-    wallpaper_scheme = "faithful"
+[[wallpaper.favorite]]
+palette_source = "wallpaper"
+path = "/home/alex/~/Pictures/Wallpapers/wallhaven_0j8o75.jpg"
+theme_mode = "dark"
+wallpaper_scheme = "m3-content"
 
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/alex/~/Pictures/Wallpapers/wallhaven_0j8o75.jpg"
-    theme_mode = "dark"
-    wallpaper_scheme = "m3-content"
+[[wallpaper.favorite]]
+palette_source = "wallpaper"
+path = "/home/alex/~/Pictures/Wallpapers/wallhaven_7j96qv.jpg"
+theme_mode = "auto"
+wallpaper_scheme = "faithful"
 
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/alex/~/Pictures/Wallpapers/wallhaven_7j96qv.jpg"
-    theme_mode = "auto"
-    wallpaper_scheme = "faithful"
+[[wallpaper.favorite]]
+path = "/home/alex/~/Pictures/Wallpapers/wallhaven_4d38m0.jpg"
+theme_mode = "auto"
 
-    [[wallpaper.favorite]]
-    path = "/home/alex/~/Pictures/Wallpapers/wallhaven_4d38m0.jpg"
-    theme_mode = "auto"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/alex/~/Pictures/Wallpapers/wallhaven_n65epw.jpg"
-    theme_mode = "dark"
-    wallpaper_scheme = "m3-monochrome"
+[[wallpaper.favorite]]
+palette_source = "wallpaper"
+path = "/home/alex/~/Pictures/Wallpapers/wallhaven_n65epw.jpg"
+theme_mode = "dark"
+wallpaper_scheme = "m3-monochrome"
 
 [widget.audio_visualizer]
 bands = 30
@@ -506,7 +503,7 @@ show_label = false
 type = "noctalia/screen_recorder:recorder"
 
 [widget.taskbar]
-inactive_opacity = 0.84999999999999998
+inactive_opacity = 0.85
 
 [widget.temp]
 show_value = false
