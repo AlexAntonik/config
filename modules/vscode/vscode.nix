@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   host,
   mkOutOfStoreSymlink,
@@ -8,7 +9,7 @@
   environment = {
     systemPackages = [ pkgs.nixd ];
     etc."nix/nixd-pkgs.nix".source = pkgs.writeText "nixd-pkgs.nix" ''
-      import ${pkgs.path} {
+      import ${inputs.nixpkgs} {
         system = ${builtins.toJSON pkgs.stdenv.hostPlatform.system};
         config.allowUnfree = true;
       }
