@@ -17,7 +17,6 @@
     settings.vim = {
       vimAlias = true;
       viAlias = true;
-      withNodeJs = true;
       lineNumberMode = "relNumber";
       enableLuaLoader = true;
 
@@ -36,15 +35,6 @@
       spellcheck = {
         enable = true;
         languages = [ "en" ];
-      };
-
-      clipboard = {
-        enable = true;
-        registers = "unnamedplus";
-        providers = {
-          wl-copy.enable = true;
-          xsel.enable = true;
-        };
       };
 
       languages = {

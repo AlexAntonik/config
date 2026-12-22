@@ -10,6 +10,17 @@
   };
   programs.nvf = {
     settings.vim = {
+      withNodeJs = true;
+
+      clipboard = {
+        enable = true;
+        registers = "unnamedplus";
+        providers = {
+          wl-copy.enable = true;
+          xsel.enable = true;
+        };
+      };
+
       lsp = {
         enable = true;
         formatOnSave = true;
