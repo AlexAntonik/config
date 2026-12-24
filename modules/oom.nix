@@ -17,5 +17,6 @@
     "vm.page-cluster" = 1;
 
     "vm.watermark_scale_factor" = 50;
+    "vm.swappiness" = 10;
   };
 }
