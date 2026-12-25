@@ -14,6 +14,7 @@
     ./hardware-gen.nix
     ./syncthing.nix
     ./forgejo.nix
+    ./hermes.nix
 
     # Users
     ./../../modules/users/user-server.nix

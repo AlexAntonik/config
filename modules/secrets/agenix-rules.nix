@@ -41,6 +41,9 @@ in
     publicKeys = [ alex dell ];
     armor = true;
   };
+  "dell-hermes-env.age" = {
+    publicKeys = [ alex dell ];
+  };
   "acme-cloudflare-creds.age" = {
     publicKeys = [ alex dell ];
     armor = true;
