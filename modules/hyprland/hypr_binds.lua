@@ -59,10 +59,11 @@ hl.bind("SUPER + CONTROL + right", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind("SUPER + CONTROL + left", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
-hl.bind("ALT + Tab", function()
+hl.bind("ALT + TAB", function()
   hl.dispatch(hl.dsp.window.cycle_next({ next = true }))
   hl.dispatch(hl.dsp.window.bring_to_top())
 end)
+hl.bind("SUPER + TAB", hl.dsp.exec_cmd("noctalia msg window-switcher hold"))
 hl.bind("PRINT", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 hl.bind("SUPER + PRINT", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
 hl.bind("SUPER + F11", function()
@@ -91,7 +92,7 @@ hl.bind("SUPER + mouse:272", hl.dsp.window.drag())
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize())
 
 hl.bind("SUPER_L", hl.dsp.exec_cmd("noctalia msg bar-show bottom | sleep 6 && noctalia msg bar-hide bottom"), { long_press = true, transparent = true, })
-hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd("noctalia msg bar-hide"), { release = true })
+hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd("noctalia msg bar-hide"), { release = true, non_consuming = true })
 
 hl.gesture({
     fingers = 3,
