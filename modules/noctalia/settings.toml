@@ -471,7 +471,6 @@ width = 400.0
 
 [widget.bar]
 enable_scroll = false
-show_idle_on_horizontal = false
 type = "noctalia/timer:bar"
 
 [widget.battery]
