@@ -71,6 +71,9 @@ hl.config({
     animations = {
         enabled = true,
     },
+    binds = {
+        hide_special_on_workspace_change = true,
+    },
     decoration = {
         blur = {
             enabled = true,

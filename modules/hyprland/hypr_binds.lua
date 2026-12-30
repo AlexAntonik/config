@@ -1,21 +1,14 @@
-local function focusWorkspace(id)
-  return function()
-    local mon = hl.get_active_monitor()
-
-    if  mon.active_special_workspace ~= nil then
-      local name = mon.active_special_workspace.name:gsub("^special:", "")
-      hl.dispatch(hl.dsp.workspace.toggle_special(name))
-      hl.dispatch(hl.dsp.focus({ workspace = id }))
-    else
-      hl.dispatch(hl.dsp.focus({ workspace = id }))
-    end
+hl.on("workspace.active", function(ws)
+  local mon = ws.monitor
+  if mon and mon.active_special_workspace then
+    mon:set_special_workspace(nil)
   end
-end
+end)
 
 local numberKeys = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "F1", "F2", "F3", "F4", "F5" }
 for i, key in ipairs(numberKeys) do
   local ws = i <= 10 and i or i - 5
-  hl.bind("SUPER + " .. key, focusWorkspace(ws))
+  hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = ws }))
   hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = ws }))
 end
 
