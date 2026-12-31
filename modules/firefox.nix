@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 let
   extensions = [
     {
@@ -147,15 +147,16 @@ in
         Default = "Google";
       };
       SearchSuggestEnabled = true;
-      ExtensionSettings = builtins.listToAttrs (
-        map (ext: {
+      ExtensionSettings = lib.pipe extensions [
+        (map (ext: {
           name = ext.id;
           value = {
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/${ext.slug}/latest.xpi";
             installation_mode = "normal_installed";
           };
-        }) extensions
-      );
+        }))
+        builtins.listToAttrs
+      ];
     };
 
     preferences = {

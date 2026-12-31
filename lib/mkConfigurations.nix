@@ -2,9 +2,11 @@
 let
   inherit (inputs.nixpkgs) lib;
   hostsDir = ../hosts;
-  hostNames = builtins.attrNames (
-    lib.filterAttrs (name: type: type == "directory") (builtins.readDir hostsDir)
-  );
+  hostNames = lib.pipe hostsDir [
+    builtins.readDir
+    (lib.filterAttrs (_: type: type == "directory"))
+    builtins.attrNames
+  ];
 in
 lib.genAttrs hostNames (
   hostName:
