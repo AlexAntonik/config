@@ -7,15 +7,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795823210,
-        "narHash": "sha256-yPlK2RCDORlzdflKxIudPZ1fspEGTvHxrdUl54R1mOk=",
+        "lastModified": 1796379311,
+        "narHash": "sha256-0xGoRdmvoED9Q3+8NYGhY4dJa0Nv3Vxowt8GBsd/06Q=",
         "owner": "ryantm",
         "repo": "agenix",
-        "rev": "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28",
+        "rev": "4c96a48a8efe28498a55703ac1037c057f4fc3d8",
         "type": "github"
       },
       "original": {
         "owner": "ryantm",
+        "ref": "feature/post-quantum-age",
         "repo": "agenix",
         "type": "github"
       }
