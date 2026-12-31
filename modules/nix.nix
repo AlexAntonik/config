@@ -1,6 +1,14 @@
-{ inputs, host, lib, ... }:
+{ inputs, host, pkgs, lib, ... }:
 {
+  imports = [ inputs.iets.nixosModules.default ];
+
   system.stateVersion = host.stateVersion;
+
+  iets = {
+    package = pkgs.iets;
+    classic.enable = true;
+    direnv.enable = false;
+  };
 
   nixpkgs.config.allowUnfree = true;
   nix = {

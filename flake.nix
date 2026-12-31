@@ -16,6 +16,9 @@
 
     nix-index-database.url = "github:nix-community/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
+
+    iets.url = "github:numtide/iets";
+    iets.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs: {
