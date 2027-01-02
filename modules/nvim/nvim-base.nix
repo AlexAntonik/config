@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 {
   imports = [ inputs.nvf.nixosModules.default ];
 
@@ -22,9 +22,35 @@
 
       theme = {
         enable = true;
-        name = "catppuccin";
-        style = "mocha";
-        transparent = true;
+        default = "catppuccin";
+        themes.catppuccin = {
+          enable = true;
+          setupOpts = {
+            style = "mocha";
+            transparent = true;
+          };
+        };
+        catppuccin.integrations =
+          lib.genAttrs
+            [
+              "alpha"
+              "bufferline"
+              "fidget"
+              "gitsigns"
+              "hop"
+              "leap"
+              "lsp_saga"
+              "navic"
+              "noice"
+              "notify"
+              "nvimtree"
+              "telescope"
+              "treesitter_context"
+              "which_key"
+            ]
+            (_: {
+              enable = true;
+            });
       };
 
       options = {
